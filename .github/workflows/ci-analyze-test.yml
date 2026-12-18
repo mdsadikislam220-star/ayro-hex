@@ -1,0 +1,60 @@
+name: AYRO HEX — Analyze & Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-setup-tests:
+    name: TypeScript Backend & Owner Setup Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install, Typecheck & Test KeyAuth Backend
+        working-directory: backend
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+
+      - name: Test Owner Setup Security & Config Isolation
+        working-directory: tools/owner-setup
+        run: npm test
+
+  flutter-analyze-and-test:
+    name: Flutter Format, Analyze & Widget Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter Stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dart/Flutter Dependencies
+        run: flutter pub get
+
+      - name: Verify Formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Run Static Analyzer
+        run: flutter analyze
+
+      - name: Run Automated Test Suite
+        run: flutter test --reporter expanded
