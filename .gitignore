@@ -1,0 +1,33 @@
+# Secrets & Local Environments
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+*.p12
+*.mobileprovision
+*.cer
+*.key
+*.pem
+
+# Owner-only local setup state / uploads temp
+tools/owner-setup/.tmp/
+
+# Flutter / Dart build artifacts
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Runner.xcworkspace/xcuserdata/
+
+# Node / TypeScript build artifacts
+node_modules/
+backend/node_modules/
+backend/dist/
+backend/dist-test/
+tools/owner-setup/node_modules/
+coverage/
